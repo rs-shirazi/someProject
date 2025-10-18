@@ -1,0 +1,73 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+
+public class RequestItemManagementDialog extends JDialog {
+    private JTextField itemNameField;
+    private JTextField quantityField;
+    private JTextField unitPriceField;
+    private JComboBox<Request> requestComboBox;   // To select request for the items
+    private JComboBox<User> userComboBox;         // To select user
+    private JComboBox<Warehouse> warehouseComboBox; // To select warehouse
+
+    public RequestItemManagementDialog(JFrame parent, List<Request> requests, List<User> users, List<Warehouse> warehouses) {
+        super(parent, "Manage Request Items", true);
+        setLayout(new GridLayout(6, 2));
+        setSize(300, 300);
+
+        // Dropdown for selecting request
+        add(new JLabel("Select Request:"));
+        requestComboBox = new JComboBox<>(requests.toArray(new Request[0]));
+        add(requestComboBox);
+
+        // Dropdown for selecting user
+        add(new JLabel("Select User:"));
+        userComboBox = new JComboBox<>(users.toArray(new User[0]));
+        add(userComboBox);
+
+        // Dropdown for selecting warehouse
+        add(new JLabel("Select Warehouse:"));
+        warehouseComboBox = new JComboBox<>(warehouses.toArray(new Warehouse[0]));
+        add(warehouseComboBox);
+
+        add(new JLabel("Item Name:"));
+        itemNameField = new JTextField();
+        add(itemNameField);
+
+        add(new JLabel("Quantity:"));
+        quantityField = new JTextField();
+        add(quantityField);
+
+        add(new JLabel("Unit Price:"));
+        unitPriceField = new JTextField();
+        add(unitPriceField);
+
+        JButton addButton = new JButton("Add Item");
+        add(addButton);
+        JButton closeButton = new JButton("Close");
+        add(closeButton);
+
+        // Add action listeners
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Logic to add request item can be implemented here
+                String itemName = itemNameField.getText();
+                int quantity = Integer.parseInt(quantityField.getText());
+                double unitPrice = Double.parseDouble(unitPriceField.getText());
+
+                Request selectedRequest = (Request) requestComboBox.getSelectedItem();
+                User selectedUser = (User) userComboBox.getSelectedItem();
+                Warehouse selectedWarehouse = (Warehouse) warehouseComboBox.getSelectedItem();
+
+                // Logic to use RequestItemService to add item to the selected request
+                JOptionPane.showMessageDialog(RequestItemManagementDialog.this,
+                        "Item " + itemName + " added to request #" + selectedRequest.getId() + " by user " + selectedUser.getFullName() + " in warehouse " + selectedWarehouse.getName() + "!");
+            }
+        });
+
+        closeButton.addActionListener(e -> dispose());
+    }
+}

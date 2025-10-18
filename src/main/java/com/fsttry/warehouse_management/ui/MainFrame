@@ -1,0 +1,66 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class MainFrame extends JFrame {
+    public MainFrame() {
+        setTitle("Warehouse Management System");
+        setSize(400, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // Set layout
+        setLayout(new BorderLayout());
+        
+        // Create and add components
+        JButton manageUsersButton = new JButton("Manage Users");
+        JButton manageWarehousesButton = new JButton("Manage Warehouses");
+        JButton manageRequestsButton = new JButton("Manage Requests");
+
+        JPanel panel = new JPanel();
+        panel.add(manageUsersButton);
+        panel.add(manageWarehousesButton);
+        panel.add(manageRequestsButton);
+
+        add(panel, BorderLayout.CENTER);
+
+        // Add action listeners for buttons
+        manageUsersButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new UserManagementDialog(MainFrame.this).setVisible(true);
+            }
+        });
+        
+        manageWarehousesButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new WarehouseManagementDialog(MainFrame.this).setVisible(true);
+            }
+        });
+        
+        manageRequestsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Manage requests functionality can be added here
+            }
+        });
+
+        manageRequestItemsButton.addActionListener(new ActionListener() {
+             @Override
+            public void actionPerformed(ActionEvent e) {
+            List<Request> requests = getAllRequests();       // Implement this method
+            List<User> users = userService.getAllUsers();    // Get users from UserService
+            List<Warehouse> warehouses = warehouseService.getAllWarehouses(); // Get warehouses from WarehouseService
+        
+            new RequestItemManagementDialog(MainFrame.this, requests, users, warehouses).setVisible(true);
+            }
+});
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            MainFrame frame = new MainFrame();
+            frame.setVisible(true);
+        });
+    }
+}

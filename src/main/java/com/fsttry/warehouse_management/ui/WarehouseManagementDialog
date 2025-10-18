@@ -1,0 +1,34 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class WarehouseManagementDialog extends JDialog {
+    private JTextField nameField;
+    private JTextField locationField;
+
+    public WarehouseManagementDialog(JFrame parent) {
+        super(parent, "Manage Warehouses", true);
+        setLayout(new GridLayout(4, 2));
+        setSize(300, 200);
+
+        add(new JLabel("Warehouse Name:"));
+        nameField = new JTextField();
+        add(nameField);
+
+        add(new JLabel("Location:"));
+        locationField = new JTextField();
+        add(locationField);
+
+        JButton addButton = new JButton("Add Warehouse");
+        add(addButton);
+        JButton closeButton = new JButton("Close");
+        add(closeButton);
+
+        // Add action listeners
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Logic to add a warehouse can be implemented here
+                String name = nameField.getText();
+                String location

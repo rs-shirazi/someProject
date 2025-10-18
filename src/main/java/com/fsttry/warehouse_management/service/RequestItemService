@@ -1,0 +1,41 @@
+package com.fsttry.warehouse_management.service;
+
+import com.fsttry.warehouse_management.entity.RequestItem;
+import com.fsttry.warehouse_management.repository.RequestItemRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class RequestItemService {
+    @Autowired
+    private RequestItemRepository requestItemRepository;
+
+    public List<RequestItem> getAllRequestItems() {
+        return requestItemRepository.findAll();
+    }
+
+    public RequestItem getRequestItemById(Long id) {
+        return requestItemRepository.findById(id).orElse(null);
+    }
+
+    public RequestItem createRequestItem(RequestItem requestItem) {
+        return requestItemRepository.save(requestItem);
+    }
+
+    public RequestItem updateRequestItem(Long id, RequestItem requestItemDetails) {
+        RequestItem requestItem = requestItemRepository.findById(id).orElse(null);
+        if (requestItem != null) {
+            requestItem.setItemName(requestItemDetails.getItemName());
+            requestItem.setQuantity(requestItemDetails.getQuantity());
+            requestItem.setUnitPrice(requestItemDetails.getUnitPrice());
+            return requestItemRepository.save(requestItem);
+        }
+        return null;
+    }
+
+    public void deleteRequestItem(Long id) {
+        requestItemRepository.deleteById(id);
+    }
+}

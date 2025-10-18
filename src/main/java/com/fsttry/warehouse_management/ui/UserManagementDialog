@@ -1,0 +1,43 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class UserManagementDialog extends JDialog {
+    private JTextField nameField;
+    private JTextField emailField;
+
+    public UserManagementDialog(JFrame parent) {
+        super(parent, "Manage Users", true);
+        setLayout(new GridLayout(4, 2));
+        setSize(300, 200);
+
+        add(new JLabel("Full Name:"));
+        nameField = new JTextField();
+        add(nameField);
+
+        add(new JLabel("Email:"));
+        emailField = new JTextField();
+        add(emailField);
+
+        JButton addButton = new JButton("Add User");
+        add(addButton);
+        JButton closeButton = new JButton("Close");
+        add(closeButton);
+
+        // Add action listeners
+        addButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Logic to add a user can be implemented here
+                String fullName = nameField.getText();
+                String email = emailField.getText();
+                // Call UserService to add a user
+                JOptionPane.showMessageDialog(UserManagementDialog.this,
+                        "User " + fullName + " added!");
+            }
+        });
+        
+        closeButton.addActionListener(e -> dispose());
+    }
+}
